@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardwell Capital Underwriting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Hardwell Capital Underwriting</h1>
+        
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-section">
+                <h2>File Uploads</h2>
+                <div class="form-group">
+                    <label for="rent_roll">Upload Rent Roll (Excel/PDF):</label>
+                    <input type="file" id="rent_roll" name="rent_roll" accept=".xlsx,.pdf">
+                </div>
+                <div class="form-group">
+                    <label for="t12">Upload T12 (Excel/PDF):</label>
+                    <input type="file" id="t12" name="t12" accept=".xlsx,.pdf">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Property Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="property_name">Property Name:</label>
+                        <input type="text" id="property_name" name="property_name" placeholder="Enter property name">
+                    </div>
+                    <div class="form-group">
+                        <label for="property_address">Property Address:</label>
+                        <input type="text" id="property_address" name="property_address" placeholder="Enter property address">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total_units">Total Units:</label>
+                        <input type="number" id="total_units" name="total_units" placeholder="Number of units">
+                    </div>
+                    <div class="form-group">
+                        <label for="occupied_units">Occupied Units:</label>
+                        <input type="number" id="occupied_units" name="occupied_units" placeholder="Number of occupied units">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Revenue Information (Hardwell UW Format)</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rental_income">Rental Income (Annual):</label>
+                        <input type="number" id="rental_income" name="rental_income" step="0.01" placeholder="Annual rental income">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin_income">Admin Income (Annual):</label>
+                        <input type="number" id="admin_income" name="admin_income" step="0.01" placeholder="Annual admin income">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="laundry_income">Laundry Income (Annual):</label>
+                        <input type="number" id="laundry_income" name="laundry_income" step="0.01" placeholder="Annual laundry income">
+                    </div>
+                    <div class="form-group">
+                        <label for="rubs_income">RUBS Income (Annual):</label>
+                        <input type="number" id="rubs_income" name="rubs_income" step="0.01" placeholder="Annual RUBS income">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gross_potential_rent">Total Potential Gross Income (PGI):</label>
+                        <input type="number" id="gross_potential_rent" name="gross_potential_rent" step="0.01" placeholder="Total PGI">
+                    </div>
+                    <div class="form-group">
+                        <label for="effective_gross_income">Effective Gross Income (EGI):</label>
+                        <input type="number" id="effective_gross_income" name="effective_gross_income" step="0.01" placeholder="Effective gross income">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Financial Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total_operating_expenses">Total Operating Expenses (Annual):</label>
+                        <input type="number" id="total_operating_expenses" name="total_operating_expenses" step="0.01" placeholder="Annual operating expenses">
+                    </div>
+                    <div class="form-group">
+                        <label for="net_operating_income">Net Operating Income (Annual):</label>
+                        <input type="number" id="net_operating_income" name="net_operating_income" step="0.01" placeholder="Annual NOI">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="purchase_price">Purchase Price:</label>
+                        <input type="number" id="purchase_price" name="purchase_price" step="0.01" placeholder="Property purchase price">
+                    </div>
+                    <div class="form-group">
+                        <label for="vacancy_loss">Vacancy Loss (Annual):</label>
+                        <input type="number" id="vacancy_loss" name="vacancy_loss" step="0.01" placeholder="Annual vacancy loss">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Underwriting Assumptions</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cap_rate">Cap Rate (%):</label>
+                        <input type="number" id="cap_rate" name="cap_rate" step="0.01" placeholder="Cap rate percentage">
+                    </div>
+                    <div class="form-group">
+                        <label for="vacancy_rate">Vacancy Rate (%):</label>
+                        <input type="number" id="vacancy_rate" name="vacancy_rate" step="0.01" placeholder="Vacancy rate percentage">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="annual_rent_growth">Annual Rent Growth (%):</label>
+                        <input type="number" id="annual_rent_growth" name="annual_rent_growth" step="0.01" placeholder="Annual rent growth percentage">
+                    </div>
+                    <div class="form-group">
+                        <label for="expense_growth">Annual Expense Growth (%):</label>
+                        <input type="number" id="expense_growth" name="expense_growth" step="0.01" placeholder="Annual expense growth percentage">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" name="submit">Generate Underwriting Report</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

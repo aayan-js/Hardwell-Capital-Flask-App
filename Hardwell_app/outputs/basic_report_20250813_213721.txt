@@ -1,0 +1,33 @@
+UNDERWRITING REPORT
+==================
+
+Note: This is a basic report due to processing limitations.
+
+property_name: Bolden Heights
+property_address: 3350 Mount Gilead Rd, Atlanta, GA 30311
+total_units: 86
+occupied_units: 84
+rental_income: 1512177
+admin_income: 18400
+laundry_income: 15493
+rubs_income: 94125
+gross_potential_rent: 1640195
+effective_gross_income: 1640195
+actual_rental_income: 1512177
+other_income: 128018
+total_revenue: 1640195
+total_operating_expenses: 281553
+net_operating_income: 1358642
+purchase_price: 15500000
+vacancy_loss: 0
+cap_rate: 8.765432258064516
+vacancy_rate: 5.0
+annual_rent_growth: 3.0
+expense_growth: 2.5
+occupancy_rate: 97.67441860465115
+rent_per_unit: 17583.45348837209
+revenue_breakdown: {'Rental Income': {'amount': 1054020, 'formula': 'Per Unit Rent × Total Units'}, 'Admin Income': {'amount': 8600, 'formula': 'Fixed value (annual)'}, 'Laundry': {'amount': 4320, 'formula': '$360 × 12'}, 'RUBS': {'amount': 9180, 'formula': 'Fixed value (annual)'}, 'Total Revenue': {'amount': 1076120, 'formula': 'Sum of above'}}
+calculated_cap_rate: 8.765432258064516
+expense_ratio: 17.16582479522252
+projections: {'year_1': {'revenue': 1689400.85, 'expenses': 288591.82499999995, 'noi': 1400809.0250000001, 'cap_rate': 9.037477580645161}, 'year_2': {'revenue': 1740082.8754999998, 'expenses': 295806.620625, 'noi': 1444276.2548749999, 'cap_rate': 9.317911321774194}, 'year_3': {'revenue': 1792285.361765, 'expenses': 303201.7861406249, 'noi': 1489083.5756243751, 'cap_rate': 9.60699081047984}, 'year_4': {'revenue': 1846053.9226179502, 'expenses': 310781.8307941405, 'noi': 1535272.0918238098, 'cap_rate': 9.904981237572965}, 'year_5': {'revenue': 1901435.5402964887, 'expenses': 318551.376563994, 'noi': 1582884.1637324947, 'cap_rate': 10.212155895048353}}
+cash_flow_analysis: {'gross_rental_income': 1512177, 'other_income': 128018, 'total_income': 1640195, 'operating_expenses': 281553, 'net_operating_income': 1358642, 'debt_service': 951049.3999999999, 'cash_flow': 407592.6000000001}
